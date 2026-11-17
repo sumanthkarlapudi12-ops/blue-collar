@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --border: #e2e6ec;
+  --text: #111827;
+  --muted: #5f6b7a;
+  --primary: #1f4fd1;
+  --primary-hover: #1a42b0;
+  --primary-soft: #e9effd;
+  --accent: #ea6a12;
+  --accent-soft: #fdf0e6;
+  --online: #16a34a;
+  --away: #e59a0b;
+  --offline: #9aa3af;
+  --danger: #dc2626;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-online: var(--online);
+  --color-away: var(--away);
+  --color-offline: var(--offline);
+  --color-danger: var(--danger);
+  --font-sans: "Noto Sans Variable", "Noto Sans Telugu Variable",
+    "Noto Sans Devanagari Variable", system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Leaflet sits under our overlays */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+
+.bc-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  background: var(--primary);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bc-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.bc-me {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--primary);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgba(31, 79, 209, 0.25);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
