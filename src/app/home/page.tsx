@@ -73,7 +73,7 @@ function Home() {
   return (
     <div className="grid h-full grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(320px,30%)_minmax(0,1fr)]">
       {/* Left 30%: sticky stats (own scroll). On phones it slides in from the left. */}
-      <aside className="hidden overflow-y-auto border-r border-border bg-bg lg:block" aria-label={t("home.stats")}>
+      <aside className="hidden overflow-y-auto border-r border-border lg:block" aria-label={t("home.stats")}>
         {panel}
       </aside>
       <Sheet open={statsOpen} onClose={() => setStatsOpen(false)} side="left" title={t("home.stats")} widthClass="sm:max-w-sm">
@@ -82,7 +82,7 @@ function Home() {
 
       {/* Right 70%: filters + photos or map */}
       <section className="flex min-h-0 min-w-0 flex-col">
-        <div className="shrink-0 space-y-2.5 border-b border-border bg-card px-3 pt-3 pb-2 sm:px-4">
+        <div className="shrink-0 space-y-2.5 border-b border-border bg-card/65 px-3 pt-3 pb-2 backdrop-blur-md sm:px-4">
           <div className="flex items-center gap-2">
             <button
               onClick={() => setStatsOpen(true)}

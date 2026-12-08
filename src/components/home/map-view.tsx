@@ -87,11 +87,12 @@ export function MapView({
       })
         .bindTooltip(t("home.you"))
         .addTo(m);
+      const zoneColor = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "#d4127e";
       circle.current = L.circle([account.lat, account.lng], {
         radius: radius * 1000,
-        color: "#1f4fd1",
+        color: zoneColor,
         weight: 2,
-        fillColor: "#1f4fd1",
+        fillColor: zoneColor,
         fillOpacity: 0.06,
       }).addTo(m);
       cluster.current = L.markerClusterGroup({

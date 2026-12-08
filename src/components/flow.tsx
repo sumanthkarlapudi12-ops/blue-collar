@@ -133,7 +133,7 @@ export function OtpStep({ phone, onVerified, onChangeNumber }: { phone: string; 
           {error}
         </p>
       )}
-      <div className="rounded-xl bg-accent-soft px-3 py-2 text-sm font-medium text-accent">{t("auth.otpDemo")}</div>
+      <div className="rounded-xl bg-accent-soft px-3 py-2 text-sm font-medium text-accent-strong">{t("auth.otpDemo")}</div>
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => verify()} disabled={code.length !== 6 || locked} className="flex-1">
           {t("auth.verify")}

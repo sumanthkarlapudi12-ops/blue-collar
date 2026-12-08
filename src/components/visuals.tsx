@@ -128,8 +128,9 @@ export function JobImage({ job, className, rounded = "rounded-2xl" }: { job: Pic
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={clsx("flex items-center gap-2", className)}>
-      <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-white">
-        <HardHat className="size-5" aria-hidden />
+      <span className="bg-brand relative flex size-9 items-center justify-center overflow-hidden rounded-xl text-white shadow-glow">
+        <span className="absolute inset-0 bg-[linear-gradient(160deg,rgb(255_255_255/0.35),transparent_55%)]" aria-hidden />
+        <HardHat className="relative size-5 drop-shadow-[0_1px_1px_rgb(0_0_0/0.25)]" aria-hidden />
       </span>
     </span>
   );

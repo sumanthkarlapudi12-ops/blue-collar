@@ -61,7 +61,7 @@ function Messages() {
                     {messageText(t, last)}
                   </span>
                 </span>
-                {unread > 0 && <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-white">{unread}</span>}
+                {unread > 0 && <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-on-accent">{unread}</span>}
               </button>
             );
           })}

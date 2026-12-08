@@ -8,12 +8,15 @@ import type { Account, Job } from "@/lib/types";
 import { accountToWorker, areaName, areaWithCity, catName, daysSince, useT } from "@/lib/world";
 import { buttonClasses, Card, StatusDot } from "../ui";
 import { CategoryIcon, Portrait } from "../visuals";
+import { LoopIcon } from "../animated";
+import { BriefcaseBusinessIcon } from "../icons/briefcase-business";
+import { SparklesIcon } from "../icons/sparkles";
 
 function Bar({ value, max, strong }: { value: number; max: number; strong?: boolean }) {
   const pct = max > 0 ? Math.max(2, (value / max) * 100) : 0;
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-bg" aria-hidden>
-      <div className={clsx("h-full rounded-full", strong ? "bg-primary" : "bg-primary/35")} style={{ width: `${pct}%` }} />
+      <div className={clsx("h-full rounded-full", strong ? "bg-hero" : "bg-primary/35")} style={{ width: `${pct}%` }} />
     </div>
   );
 }
@@ -44,30 +47,33 @@ export function LeftPanel({
   return (
     <div className="space-y-3 p-3 sm:p-4">
       {/* 1. Who is logged in */}
-      <Card className="flex items-center gap-3 p-3">
+      <div className="bg-hero relative flex items-center gap-3 overflow-hidden rounded-2xl p-3 text-white shadow-glow">
+        <span className="pointer-events-none absolute -top-4 -right-4 text-white/15" aria-hidden>
+          <LoopIcon icon={isEmployer ? BriefcaseBusinessIcon : SparklesIcon} size={72} every={6500} delay={1500} />
+        </span>
         {me ? (
-          <Portrait worker={me} className="size-14 shrink-0" rounded="rounded-xl" />
+          <Portrait worker={me} className="relative size-14 shrink-0 ring-2 ring-white/60" rounded="rounded-xl" />
         ) : (
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-xl font-bold text-primary">
+          <span className="relative flex size-14 shrink-0 items-center justify-center rounded-xl bg-white/15 text-xl font-bold ring-2 ring-white/40">
             {account.name[0]}
           </span>
         )}
-        <div className="min-w-0">
+        <div className="relative min-w-0">
           <div className="flex items-center gap-1.5">
             <span className="truncate text-base font-semibold">{account.name}</span>
-            {account.idVerified && <BadgeCheck className="size-4 shrink-0 fill-primary text-white" aria-label={t("common.verified")} />}
+            {account.idVerified && <BadgeCheck className="size-4 shrink-0 fill-white text-primary" aria-label={t("common.verified")} />}
           </div>
-          <div className="truncate text-sm text-muted">
+          <div className="truncate text-sm text-white/90">
             {isEmployer
               ? `${account.businessName || t("detail.household")} · ${t("role.employer")}`
               : `${t("role.employee")} · ${account.categories?.map((c) => catName(t, c)).join(", ")}`}
           </div>
-          <div className="mt-0.5 flex items-center gap-1 text-xs text-muted">
+          <div className="mt-0.5 flex items-center gap-1 text-xs text-white/85">
             <MapPin className="size-3" aria-hidden />
             {areaWithCity(t, account.regionId)}
           </div>
         </div>
-      </Card>
+      </div>
 
       {/* 2. What they're searching for, and for how long */}
       <Card className="p-3">
@@ -127,7 +133,7 @@ export function LeftPanel({
             aria-pressed={filters.newOnly}
             className={clsx(
               "flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold",
-              filters.newOnly ? "bg-accent text-white" : "bg-accent-soft text-accent hover:brightness-95",
+              filters.newOnly ? "bg-accent text-on-accent" : "bg-accent-soft text-accent-strong hover:brightness-95",
             )}
           >
             <Sparkles className="size-3.5" aria-hidden />

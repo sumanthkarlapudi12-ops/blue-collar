@@ -16,17 +16,18 @@ import { useT } from "@/lib/world";
 type Variant = "primary" | "secondary" | "ghost" | "danger" | "success" | "accent";
 
 const VARIANT: Record<Variant, string> = {
-  primary: "bg-primary text-white hover:bg-primary-hover disabled:bg-primary/50",
+  primary:
+    "bg-primary bg-[linear-gradient(180deg,rgb(255_255_255/0.12),transparent_60%)] text-white shadow-glow hover:bg-primary-hover active:translate-y-px disabled:bg-primary/50 disabled:shadow-none",
   secondary: "bg-card text-text border border-border hover:bg-bg disabled:text-muted",
   ghost: "text-text hover:bg-black/5 disabled:text-muted",
   danger: "bg-danger text-white hover:brightness-95 disabled:opacity-50",
   success: "bg-online text-white hover:brightness-95 disabled:opacity-50",
-  accent: "bg-accent text-white hover:brightness-95 disabled:opacity-50",
+  accent: "bg-accent text-on-accent shadow-glow hover:brightness-95 disabled:opacity-50 disabled:shadow-none",
 };
 
 export function buttonClasses(variant: Variant = "primary", size: "sm" | "md" | "lg" = "md", className?: string) {
   return clsx(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-primary/40 disabled:cursor-not-allowed",
+    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-[color,background-color,box-shadow,transform] outline-none focus-visible:ring-3 focus-visible:ring-primary/40 disabled:cursor-not-allowed",
     size === "sm" && "h-9 px-3 text-sm",
     size === "md" && "h-11 px-4 text-[15px]",
     size === "lg" && "h-13 px-5 text-base",
@@ -82,8 +83,8 @@ export function OptionCard({
       aria-pressed={selected}
       {...rest}
       className={clsx(
-        "flex w-full items-center gap-3 rounded-2xl border-2 p-4 text-left transition-colors outline-none focus-visible:ring-3 focus-visible:ring-primary/40",
-        selected ? "border-primary bg-primary-soft" : "border-border bg-card hover:border-primary/40",
+        "flex w-full items-center gap-3 rounded-2xl border-2 p-4 text-left transition-[border-color,background-color,box-shadow,transform] outline-none focus-visible:ring-3 focus-visible:ring-primary/40",
+        selected ? "border-primary bg-primary-soft shadow-glow" : "border-border bg-card shadow-soft hover:-translate-y-0.5 hover:border-primary/40",
         className,
       )}
     >
@@ -91,7 +92,7 @@ export function OptionCard({
         <span
           className={clsx(
             "flex size-11 shrink-0 items-center justify-center rounded-xl",
-            selected ? "bg-primary text-white" : "bg-bg text-primary",
+            selected ? "bg-hero text-white" : "bg-primary-soft text-primary",
           )}
         >
           {icon}
@@ -408,5 +409,5 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={clsx("rounded-2xl border border-border bg-card", className)}>{children}</div>;
+  return <div className={clsx("rounded-2xl border border-border bg-card shadow-soft", className)}>{children}</div>;
 }
