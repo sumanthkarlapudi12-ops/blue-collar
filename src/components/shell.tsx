@@ -233,7 +233,7 @@ export function AppShell({ children, fullHeight }: { children: ReactNode; fullHe
   if (!account) return null;
   return (
     <div className={clsx("flex flex-col", fullHeight ? "h-dvh" : "min-h-dvh")}>
-      <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-card/90 px-3 backdrop-blur-md sm:px-5">
+      <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-card/75 px-3 backdrop-blur-md sm:px-5">
         <span className="bg-brand absolute inset-x-0 top-0 h-[3px]" aria-hidden />
         <Link href="/home" className="flex items-center gap-2">
           <Logo />
@@ -263,7 +263,7 @@ export function AppShell({ children, fullHeight }: { children: ReactNode; fullHe
       <main className={clsx("flex-1", fullHeight ? "min-h-0" : "pb-20 md:pb-0")}>{children}</main>
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-16px_rgb(16_12_40/0.25)] backdrop-blur-md md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-card/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-16px_rgb(16_12_40/0.25)] backdrop-blur-md md:hidden"
       >
         {nav.map((n) => (
           <NavLink key={n.href} item={n} active={pathname === n.href} variant="bottom" />
@@ -278,7 +278,7 @@ export function FlowLayout({ children, onClose }: { children: ReactNode; onClose
   const t = useT();
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="relative flex h-16 items-center gap-3 border-b border-border bg-card/90 px-3 backdrop-blur-md sm:px-5">
+      <header className="relative flex h-16 items-center gap-3 border-b border-border bg-card/75 px-3 backdrop-blur-md sm:px-5">
         <span className="bg-brand absolute inset-x-0 top-0 h-[3px]" aria-hidden />
         <Link href="/" className="flex items-center gap-2">
           <Logo />

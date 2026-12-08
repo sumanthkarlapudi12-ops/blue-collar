@@ -115,7 +115,7 @@ export function InfoStrip() {
   return (
     <section
       aria-label={t("strip.label")}
-      className="relative shrink-0 border-b border-border bg-card/80 backdrop-blur"
+      className="relative shrink-0 border-b border-border bg-card/55 backdrop-blur-md"
     >
       <div className="scrollbar-none flex items-center gap-2 overflow-x-auto px-3 py-2 [mask-image:linear-gradient(90deg,#000_92%,transparent)] sm:px-5">
         <span className="bg-hero inline-flex h-8 shrink-0 items-center gap-2 rounded-full px-3 text-xs font-bold tracking-wide text-white uppercase shadow-glow">

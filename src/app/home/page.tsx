@@ -82,7 +82,7 @@ function Home() {
 
       {/* Right 70%: filters + photos or map */}
       <section className="flex min-h-0 min-w-0 flex-col">
-        <div className="shrink-0 space-y-2.5 border-b border-border bg-card px-3 pt-3 pb-2 sm:px-4">
+        <div className="shrink-0 space-y-2.5 border-b border-border bg-card/65 px-3 pt-3 pb-2 backdrop-blur-md sm:px-4">
           <div className="flex items-center gap-2">
             <button
               onClick={() => setStatsOpen(true)}
