@@ -18,7 +18,7 @@ function TopBadges({ status, isNew, verified }: { status: Worker["status"]; isNe
         <span className="hidden min-[420px]:inline">{t(`status.${status}`)}</span>
       </span>
       <span className="flex items-center gap-1">
-        {isNew && <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-white uppercase">{t("common.new")}</span>}
+        {isNew && <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-on-accent uppercase">{t("common.new")}</span>}
         {verified && <BadgeCheck className="size-5 fill-primary text-white drop-shadow" aria-label={t("common.verified")} />}
       </span>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Bell, BriefcaseBusiness, ClipboardList, House, MessageCircle, UserRound } from "lucide-react";
+import { Gem, PartyPopper } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -10,6 +10,14 @@ import { DEFAULT_FILTERS, computeMatches } from "@/lib/match";
 import { actions, useAccountData, useSession, useStore } from "@/lib/store";
 import { accountToWorker, areaName, useT, useWorld } from "@/lib/world";
 import { Portrait, Logo } from "./visuals";
+import { useIconTriggers, usePlayOnChange, type AnimatedIcon, type AnimatedIconHandle } from "./animated";
+import { InfoStrip } from "./info-strip";
+import { BellIcon } from "./icons/bell";
+import { BriefcaseBusinessIcon } from "./icons/briefcase-business";
+import { ClipboardCheckIcon } from "./icons/clipboard-check";
+import { HomeIcon } from "./icons/home";
+import { MessageCircleIcon } from "./icons/message-circle";
+import { UserIcon } from "./icons/user";
 
 export function LanguageSwitcher({ className }: { className?: string }) {
   const { lang } = useStore();
@@ -58,6 +66,8 @@ function Notifications() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const bellRef = useRef<AnimatedIconHandle>(null);
+  const bellTriggers = useIconTriggers<HTMLButtonElement>(bellRef);
 
   const newMatches = useMemo(() => {
     if (!account) return 0;
@@ -72,25 +82,28 @@ function Notifications() {
     return () => document.removeEventListener("mousedown", h);
   }, [open]);
 
-  if (!account) return null;
   const total = (newMatches > 0 ? 1 : 0) + (unread > 0 ? 1 : 0);
+  // Ring the bell when something new arrives.
+  usePlayOnChange(bellRef, total, total > 0);
+  if (!account) return null;
   return (
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={t("nav.notifications")}
         aria-expanded={open}
-        className="relative flex size-10 items-center justify-center rounded-full hover:bg-bg"
+        {...bellTriggers}
+        className="relative flex size-10 items-center justify-center rounded-full hover:bg-primary-soft hover:text-primary"
       >
-        <Bell className="size-5" />
+        <BellIcon ref={bellRef} size={20} aria-hidden />
         {total > 0 && (
-          <span className="absolute top-1.5 right-1.5 flex size-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white">
+          <span className="absolute top-1.5 right-1.5 flex size-4 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-on-accent ring-2 ring-card">
             {total}
           </span>
         )}
       </button>
       {open && (
-        <div className="absolute right-0 z-40 mt-2 w-72 rounded-2xl border border-border bg-card p-2 shadow-xl">
+        <div className="absolute right-0 z-40 mt-2 w-72 rounded-2xl border border-border bg-card p-2 shadow-xl shadow-primary/10">
           {total === 0 && <p className="p-3 text-sm text-muted">{t("notif.none")}</p>}
           {newMatches > 0 && (
             <button
@@ -120,19 +133,85 @@ function Notifications() {
   );
 }
 
-export function useNavItems() {
+interface NavItem {
+  href: string;
+  label: string;
+  icon: AnimatedIcon;
+  badge?: number;
+}
+
+export function useNavItems(): NavItem[] {
   const account = useSession();
   const t = useT();
   const unread = useUnreadCount();
   if (!account) return [];
   return [
-    { href: "/home", label: t("nav.home"), icon: House },
+    { href: "/home", label: t("nav.home"), icon: HomeIcon },
     account.role === "employer"
-      ? { href: "/my-jobs", label: t("nav.myJobs"), icon: BriefcaseBusiness }
-      : { href: "/applications", label: t("nav.applications"), icon: ClipboardList },
-    { href: "/messages", label: t("nav.messages"), icon: MessageCircle, badge: unread },
-    { href: "/profile", label: t("nav.profile"), icon: UserRound },
+      ? { href: "/my-jobs", label: t("nav.myJobs"), icon: BriefcaseBusinessIcon }
+      : { href: "/applications", label: t("nav.applications"), icon: ClipboardCheckIcon },
+    { href: "/messages", label: t("nav.messages"), icon: MessageCircleIcon, badge: unread },
+    { href: "/profile", label: t("nav.profile"), icon: UserIcon },
   ];
+}
+
+/** A nav link whose icon plays on hover / tap, and once when its page opens. */
+function NavLink({ item, active, variant }: { item: NavItem; active: boolean; variant: "top" | "bottom" }) {
+  const iconRef = useRef<AnimatedIconHandle>(null);
+  const triggers = useIconTriggers<HTMLAnchorElement>(iconRef);
+  usePlayOnChange(iconRef, active, active);
+  const Icon = item.icon;
+  if (variant === "top") {
+    return (
+      <Link
+        href={item.href}
+        aria-current={active ? "page" : undefined}
+        {...triggers}
+        className={clsx(
+          "relative flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold transition-colors",
+          active ? "bg-primary-soft text-primary" : "text-muted hover:bg-bg hover:text-text",
+        )}
+      >
+        <Icon ref={iconRef} size={16} aria-hidden />
+        {item.label}
+        {!!item.badge && <span className="rounded-full bg-accent px-1.5 text-[11px] font-bold text-on-accent">{item.badge}</span>}
+      </Link>
+    );
+  }
+  return (
+    <Link
+      href={item.href}
+      aria-current={active ? "page" : undefined}
+      {...triggers}
+      className={clsx(
+        "relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold",
+        active ? "text-primary" : "text-muted",
+      )}
+    >
+      {active && <span className="bg-brand absolute inset-x-6 top-0 h-[3px] rounded-b-full" aria-hidden />}
+      <span className={clsx("flex h-7 w-12 items-center justify-center rounded-full transition-colors", active && "bg-primary-soft")}>
+        <Icon ref={iconRef} size={20} aria-hidden />
+      </span>
+      <span className="max-w-full truncate px-1">{item.label}</span>
+      {!!item.badge && (
+        <span className="absolute top-1.5 left-1/2 ml-2 rounded-full bg-accent px-1.5 text-[10px] font-bold text-on-accent ring-2 ring-card">
+          {item.badge}
+        </span>
+      )}
+    </Link>
+  );
+}
+
+/** Shows which zone the user is in: the fun worker zone or the premium employer zone. */
+function ZoneBadge({ role }: { role: "employer" | "employee" }) {
+  const t = useT();
+  const Icon = role === "employer" ? Gem : PartyPopper;
+  return (
+    <span className="hidden items-center gap-1 rounded-full bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary sm:inline-flex">
+      <Icon className="size-3.5" aria-hidden />
+      {t(role === "employer" ? "role.employer" : "role.employee")}
+    </span>
+  );
 }
 
 /** Redirects to the welcome page when nobody is logged in. */
@@ -154,32 +233,17 @@ export function AppShell({ children, fullHeight }: { children: ReactNode; fullHe
   if (!account) return null;
   return (
     <div className={clsx("flex flex-col", fullHeight ? "h-dvh" : "min-h-dvh")}>
-      <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-card/95 px-3 backdrop-blur sm:px-5">
+      <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-card/90 px-3 backdrop-blur-md sm:px-5">
+        <span className="bg-brand absolute inset-x-0 top-0 h-[3px]" aria-hidden />
         <Link href="/home" className="flex items-center gap-2">
           <Logo />
           <span className="hidden text-lg font-bold text-text sm:inline">{t("app.name")}</span>
+          <ZoneBadge role={account.role} />
         </Link>
         <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Main">
-          {nav.map((n) => {
-            const active = pathname === n.href;
-            return (
-              <Link
-                key={n.href}
-                href={n.href}
-                aria-current={active ? "page" : undefined}
-                className={clsx(
-                  "relative flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold",
-                  active ? "bg-primary-soft text-primary" : "text-muted hover:bg-bg hover:text-text",
-                )}
-              >
-                <n.icon className="size-4" aria-hidden />
-                {n.label}
-                {!!n.badge && (
-                  <span className="rounded-full bg-accent px-1.5 text-[11px] font-bold text-white">{n.badge}</span>
-                )}
-              </Link>
-            );
-          })}
+          {nav.map((n) => (
+            <NavLink key={n.href} item={n} active={pathname === n.href} variant="top" />
+          ))}
         </nav>
         <div className="ml-auto flex items-center gap-1.5">
           <LanguageSwitcher />
@@ -188,40 +252,22 @@ export function AppShell({ children, fullHeight }: { children: ReactNode; fullHe
             {me ? (
               <Portrait worker={me} className="size-9" rounded="rounded-full" />
             ) : (
-              <span className="flex size-9 items-center justify-center rounded-full bg-primary-soft font-bold text-primary">
+              <span className="bg-hero flex size-9 items-center justify-center rounded-full font-bold text-white ring-2 ring-primary-soft">
                 {account.name[0]}
               </span>
             )}
           </Link>
         </div>
       </header>
+      <InfoStrip />
       <main className={clsx("flex-1", fullHeight ? "min-h-0" : "pb-20 md:pb-0")}>{children}</main>
       <nav
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-16px_rgb(16_12_40/0.25)] backdrop-blur-md md:hidden"
       >
-        {nav.map((n) => {
-          const active = pathname === n.href;
-          return (
-            <Link
-              key={n.href}
-              href={n.href}
-              aria-current={active ? "page" : undefined}
-              className={clsx(
-                "relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold",
-                active ? "text-primary" : "text-muted",
-              )}
-            >
-              <n.icon className="size-5" aria-hidden />
-              <span className="max-w-full truncate px-1">{n.label}</span>
-              {!!n.badge && (
-                <span className="absolute top-2 left-1/2 ml-2 rounded-full bg-accent px-1.5 text-[10px] font-bold text-white">
-                  {n.badge}
-                </span>
-              )}
-            </Link>
-          );
-        })}
+        {nav.map((n) => (
+          <NavLink key={n.href} item={n} active={pathname === n.href} variant="bottom" />
+        ))}
       </nav>
     </div>
   );
@@ -232,7 +278,8 @@ export function FlowLayout({ children, onClose }: { children: ReactNode; onClose
   const t = useT();
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex h-16 items-center gap-3 border-b border-border bg-card px-3 sm:px-5">
+      <header className="relative flex h-16 items-center gap-3 border-b border-border bg-card/90 px-3 backdrop-blur-md sm:px-5">
+        <span className="bg-brand absolute inset-x-0 top-0 h-[3px]" aria-hidden />
         <Link href="/" className="flex items-center gap-2">
           <Logo />
           <span className="text-lg font-bold text-text">{t("app.name")}</span>

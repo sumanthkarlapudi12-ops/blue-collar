@@ -161,7 +161,7 @@ export default function LoginPage() {
           {t("auth.createAccount")}
         </Link>
       </p>
-      <p className="mt-6 rounded-xl bg-accent-soft px-3 py-2 text-center text-sm text-accent">{t("auth.demoAccounts")}</p>
+      <p className="mt-6 rounded-xl bg-accent-soft px-3 py-2 text-center text-sm text-accent-strong">{t("auth.demoAccounts")}</p>
     </FlowLayout>
   );
 }

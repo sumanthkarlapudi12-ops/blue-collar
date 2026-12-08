@@ -96,7 +96,7 @@ export default function ProfileSetupPage() {
                   setAvatarSeed(`${account.id}-${Math.random().toString(36).slice(2, 6)}-${g}`);
                 }}
               >
-                <Sparkles className="size-4 text-accent" />
+                <Sparkles className="size-4 text-accent-strong" />
                 {t("profile.useAvatar")} {g === "f" ? "♀" : "♂"}
               </Button>
             ))}

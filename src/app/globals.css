@@ -1,17 +1,60 @@
 @import "tailwindcss";
 
+/*
+ * Two colour zones. <html data-zone> is set from the logged-in role (see providers.tsx);
+ * any element can also carry data-zone to preview the other zone (e.g. the role cards on the welcome page).
+ */
+
+/* Worker zone — Fresh Magenta: bold, young, fun. Also the public front door. */
+:root,
+[data-zone="employee"] {
+  --bg: #fbf8ff; /* Frost White */
+  --card: #ffffff;
+  --border: #ece3f3;
+  --text: #1f1430; /* Ink Plum */
+  --muted: #6b5f7b;
+  --primary: #d4127e; /* Electric Magenta, a touch deeper than #E91E8C so white text passes WCAG AA */
+  --primary-hover: #b80e6c;
+  --primary-soft: #fff3f9; /* Pink Mist */
+  --accent: #4de1e8; /* Ice Aqua */
+  --on-accent: #1f1430;
+  --accent-soft: #e0fafb;
+  --accent-strong: #0b6e75;
+  --deco-1: #4de1e8; /* Ice Aqua */
+  --deco-2: #9b7bff; /* Soft Violet */
+  --deco-3: #5eeab0; /* Fresh Mint */
+  /* Decorative only (logo, stripes). */
+  --brand-gradient: linear-gradient(135deg, #e91e8c, #ff4fb8 55%, #b05cff);
+  /* Safe under white text at every point. */
+  --hero-gradient: linear-gradient(135deg, #c2117a, #8a3fe8);
+  --glow: rgb(233 30 140 / 0.38);
+}
+
+/* Employer zone — Dark Cherry: premium, serious. */
+[data-zone="employer"] {
+  --bg: #f4f5f7; /* Pearl Silver */
+  --card: #ffffff;
+  --border: #e1e3e8;
+  --text: #1c1c22; /* Graphite */
+  --muted: #5e6170;
+  --primary: #7a1f3d; /* Dark Cherry */
+  --primary-hover: #5f1830;
+  --primary-soft: #f6e9ee;
+  --accent: #d6336c; /* Cherry Pink */
+  --on-accent: #ffffff;
+  --accent-soft: #fbeaf0;
+  --accent-strong: #a61e4f;
+  --deco-1: #a8d8f0; /* Glacier Blue */
+  --deco-2: #e8a598; /* Rose Gold */
+  --deco-3: #d6336c; /* Cherry Pink */
+  --brand-gradient: linear-gradient(135deg, #7a1f3d, #d6336c);
+  --hero-gradient: linear-gradient(135deg, #6a1a35, #c22d63);
+  --glow: rgb(122 31 61 / 0.38);
+}
+
+/* Shared in both zones: status colours carry meaning, so they never change. */
 :root {
   color-scheme: light;
-  --bg: #f4f6f9;
-  --card: #ffffff;
-  --border: #e2e6ec;
-  --text: #111827;
-  --muted: #5f6b7a;
-  --primary: #1f4fd1;
-  --primary-hover: #1a42b0;
-  --primary-soft: #e9effd;
-  --accent: #ea6a12;
-  --accent-soft: #fdf0e6;
   --online: #16a34a;
   --away: #e59a0b;
   --offline: #9aa3af;
@@ -28,7 +71,12 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-strong: var(--accent-strong);
+  --color-deco-1: var(--deco-1);
+  --color-deco-2: var(--deco-2);
+  --color-deco-3: var(--deco-3);
   --color-online: var(--online);
   --color-away: var(--away);
   --color-offline: var(--offline);
@@ -37,14 +85,71 @@
     "Noto Sans Devanagari Variable", system-ui, sans-serif;
 }
 
+@utility bg-brand {
+  background-image: var(--brand-gradient);
+}
+
+@utility bg-hero {
+  background-image: var(--hero-gradient);
+}
+
+@utility shadow-glow {
+  box-shadow: 0 10px 24px -10px var(--glow);
+}
+
+@utility shadow-soft {
+  box-shadow:
+    0 1px 2px rgb(16 12 40 / 0.04),
+    0 8px 24px -14px rgb(16 12 40 / 0.18);
+}
+
 html,
 body {
   background: var(--bg);
   color: var(--text);
 }
 
+[data-zone] {
+  color: var(--text);
+}
+
 body {
   font-family: var(--font-sans);
+}
+
+/* Slow drift for decorative icons. */
+@keyframes bc-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--bc-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-7px) rotate(var(--bc-rot, 0deg));
+  }
+}
+
+.bc-float {
+  animation: bc-float 6s ease-in-out infinite;
+}
+
+/* Live dot in the info strip. */
+@keyframes bc-ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.bc-ping {
+  animation: bc-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-float,
+  .bc-ping {
+    animation: none;
+  }
 }
 
 /* Leaflet sits under our overlays */
@@ -80,9 +185,17 @@ body {
   border-radius: 9999px;
   background: var(--primary);
   border: 3px solid #fff;
-  box-shadow: 0 0 0 6px rgba(31, 79, 209, 0.25);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 25%, transparent);
 }
 
 .scrollbar-thin {
   scrollbar-width: thin;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }

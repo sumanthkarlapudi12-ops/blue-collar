@@ -33,6 +33,8 @@ The OTP for sign-up and "log in with OTP" is always **123456**. **Profile → Re
 - **Profile panel**: full details, reviews, work history, skills/hiring video placeholder. Online → call or video call; away/offline → message or request a call back. Employers can shortlist / hire / mark not a fit, rate, and request a background check.
 - **After a call**: hire / keep pending / not a fit (employer) or got the job / still talking / not interested (worker). When all openings are filled the job disappears for workers; a hired worker's profile is hidden until they turn it back on (with a disclaimer).
 - **Also**: My jobs (history + candidates), Applications, Messages (incl. group message to everyone in the list), Profile (availability, location, ID, language, sign out).
+- **Two colour zones**: workers get a fun Fresh Magenta + Ice Aqua zone; employers get a serious, premium Dark Cherry zone. The welcome page and role picker preview both. Tokens live in `src/app/globals.css` (`[data-zone]`).
+- **Live strip** under the header: what's available right now for the logged-in user (workers or jobs within their distance, online now, new today, best pay or hiring progress, ID verified, busiest area). Tap a pill to jump to Home with that filter.
 - **Languages**: English, Hindi and Telugu across the whole app. The Hindi and Telugu text should be checked by a native speaker before launch.
 
 ## Not built yet
@@ -41,4 +43,4 @@ Subscriptions / premium plans (features not defined), voice navigation, governme
 
 ## Tech
 
-Next.js 16 (App Router), Tailwind CSS 4, Leaflet + OpenStreetMap tiles, DiceBear avatars, Noto Sans (Latin, Devanagari, Telugu). State is kept in `localStorage`.
+Next.js 16 (App Router), Tailwind CSS 4, Leaflet + OpenStreetMap tiles, DiceBear avatars, animated icons from [lucide-animated](https://lucide-animated.com) (MIT, in `src/components/icons`, powered by Motion), Noto Sans (Latin, Devanagari, Telugu). State is kept in `localStorage`.

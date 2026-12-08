@@ -173,7 +173,7 @@ function WorkerDetail({ worker, account }: { worker: Worker; account: Account })
         <Portrait worker={worker} className="size-full" rounded="rounded-3xl" />
         <StatusPill status={worker.status} className="absolute top-3 left-3" />
         {isNewToday(worker.createdAt) && (
-          <span className="absolute top-3 right-3 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-white uppercase">{t("common.new")}</span>
+          <span className="absolute top-3 right-3 rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-on-accent uppercase">{t("common.new")}</span>
         )}
       </div>
       <div>
